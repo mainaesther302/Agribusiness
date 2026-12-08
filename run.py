@@ -1,5 +1,4 @@
-from facial import app
+from facial.main import app
 
-
-if __name__ == '__main__':
+if __name__ == "__main__":
     app.run(debug=True)
