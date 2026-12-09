@@ -99,11 +99,9 @@
                     </td>
                     <td>
                       {% if listing.status == "active" %}
-                        <span class="badge bg-success">
-                          active
-                        </span>
+                        <span class="small fw-semibold text-success">Active</span>
                       {% else %}
-                        <span class="badge bg-secondary">{{ listing.status }}</span>
+                        <span class="small text-muted">{{ listing.status | capitalize }}</span>
                       {% endif %}
                     </td>
                     <td class="text-end">
@@ -176,11 +174,9 @@
                     </td>
                     <td>
                       {% if purchase_request.status == "open" %}
-                        <span class="badge bg-success">
-                          open
-                        </span>
+                        <span class="small fw-semibold text-success">Open</span>
                       {% else %}
-                        <span class="badge bg-secondary">{{ purchase_request.status }}</span>
+                        <span class="small text-muted">{{ purchase_request.status | capitalize }}</span>
                       {% endif %}
                     </td>
                     <td class="text-end">

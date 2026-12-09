@@ -5,9 +5,6 @@
   {% if not current_user.is_authenticated %}
     <section class="row align-items-center g-5 py-3 py-lg-5">
       <div class="col-lg-6">
-        <span class="badge rounded-pill bg-success mb-3">
-          Fresh from the farm
-        </span>
         <h1 class="display-5 fw-bold lh-sm">
           Buy and sell produce directly, without the middlemen.
         </h1>
@@ -38,7 +35,6 @@
       <div class="col-md-4">
         <div class="card h-100 border-0 shadow-sm">
           <div class="card-body">
-            <div class="fs-2 mb-2" aria-hidden="true">&#128722;</div>
             <h2 class="h5">Buy what you need</h2>
             <p class="text-muted mb-0">
               Post a purchase request with your quantity, budget and location.
@@ -49,7 +45,6 @@
       <div class="col-md-4">
         <div class="card h-100 border-0 shadow-sm">
           <div class="card-body">
-            <div class="fs-2 mb-2" aria-hidden="true">&#127806;</div>
             <h2 class="h5">Sell your produce</h2>
             <p class="text-muted mb-0">
               Publish a listing with your price per unit and available quantity.
@@ -60,7 +55,6 @@
       <div class="col-md-4">
         <div class="card h-100 border-0 shadow-sm">
           <div class="card-body">
-            <div class="fs-2 mb-2" aria-hidden="true">&#129309;</div>
             <h2 class="h5">Connect directly</h2>
             <p class="text-muted mb-0">
               Contact the other party using the phone number on their profile.
@@ -121,11 +115,8 @@
     <div class="row g-4">
       <div class="col-xl-7">
         <div class="card border-0 shadow-sm h-100">
-          <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+          <div class="card-header bg-white py-3">
             <h2 class="h5 mb-0">Producer listings</h2>
-            <span class="badge bg-success">
-              {{ listings | length }} active
-            </span>
           </div>
           {% if listings %}
             <div class="table-responsive">
@@ -192,11 +183,8 @@
 
       <div class="col-xl-5">
         <div class="card border-0 shadow-sm h-100">
-          <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+          <div class="card-header bg-white py-3">
             <h2 class="h5 mb-0">Buyer requests</h2>
-            <span class="badge bg-success">
-              {{ requests | length }} open
-            </span>
           </div>
           {% if requests %}
             <ul class="list-group list-group-flush">
@@ -204,7 +192,7 @@
                 <li class="list-group-item py-3">
                   <div class="d-flex justify-content-between gap-2">
                     <span class="fw-semibold">{{ purchase_request.product_name }}</span>
-                    <span class="badge bg-secondary text-nowrap">
+                    <span class="fw-semibold text-nowrap">
                       {{ purchase_request.quantity | money }} {{ purchase_request.unit }}
                     </span>
                   </div>

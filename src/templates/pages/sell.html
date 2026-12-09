@@ -13,16 +13,13 @@
             phone number on your profile.
           </p>
 
-          <div class="alert alert-light border d-flex gap-3 align-items-start">
-            <span class="fs-4" aria-hidden="true">&#127806;</span>
-            <div class="small">
-              Selling as <strong>{{ current_user.display_name }}</strong>
-              {% if current_user.phone_number %}
-                &middot; {{ current_user.phone_number }}
-              {% endif %}
-              <div>
-                <a href="{{ url_for('auth.account') }}">Update your profile</a>
-              </div>
+          <div class="alert alert-light border small">
+            Selling as <strong>{{ current_user.display_name }}</strong>
+            {% if current_user.phone_number %}
+              &middot; {{ current_user.phone_number }}
+            {% endif %}
+            <div>
+              <a href="{{ url_for('auth.account') }}">Update your profile</a>
             </div>
           </div>
 

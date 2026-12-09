@@ -9,14 +9,8 @@
       type="image/x-icon"
       href="{{ url_for('static', filename='assets/favicon.ico') }}"
     />
-    <link
-      rel="stylesheet"
-      href="{{ url_for('static', filename='css/bootstrap.min.css') }}"
-    />
-    <link
-      rel="stylesheet"
-      href="{{ url_for('static', filename='css/app.css') }}"
-    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}" />
     {% block head %}{% endblock %}
   </head>
   <body class="d-flex flex-column min-vh-100 bg-light">
@@ -25,13 +19,18 @@
     <main class="flex-grow-1 py-4">
       <div class="container">
         {% include "components/flash.html" %}
-        {% block content %}{% endblock %}
+
+        {% block content %}
+
+        {% endblock %}
       </div>
     </main>
 
     {% include "components/footer.html" %}
 
     <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
-    {% block scripts %}{% endblock %}
+    {% block scripts %}
+
+    {% endblock %}
   </body>
 </html>
