@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% import "macros/forms.html" as forms %}
+{% block title %}Buy{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-7">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4 p-md-5">
+          <h1 class="h3 mb-1">Post a purchase request</h1>
+          <p class="text-muted">
+            Tell producers what you are looking for. Your contact details are
+            taken from your profile.
+          </p>
+
+          <div class="alert alert-light border d-flex gap-3 align-items-start">
+            <span class="fs-4" aria-hidden="true">&#128100;</span>
+            <div class="small">
+              Posting as <strong>{{ current_user.display_name }}</strong>
+              {% if current_user.phone_number %}
+                &middot; {{ current_user.phone_number }}
+              {% endif %}
+              <div>
+                <a href="{{ url_for('auth.account') }}">Update your profile</a>
+              </div>
+            </div>
+          </div>
+
+          <form method="post" novalidate>
+            {{ form.hidden_tag() }}
+
+            {{ forms.render_field(form.product_name, "e.g. Macadamia nuts") }}
+            {{ forms.render_field(form.description, "Any details about quality or timing", rows=4) }}
+
+            <div class="row g-3">
+              <div class="col-sm-6">
+                {{ forms.render_field(form.quantity, "e.g. 50") }}
+              </div>
+              <div class="col-sm-6">
+                {{ forms.render_field(form.unit) }}
+              </div>
+            </div>
+
+            {{ forms.render_field(form.budget, "Optional maximum spend") }}
+
+            <div class="row g-3">
+              <div class="col-sm-6">
+                {{ forms.render_field(form.county, "e.g. Kiambu") }}
+              </div>
+              <div class="col-sm-6">
+                {{ forms.render_field(form.town, "e.g. Ruiru") }}
+              </div>
+            </div>
+
+            <div class="d-grid mt-4">
+              {{ form.submit(class="btn btn-success btn-lg") }}
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

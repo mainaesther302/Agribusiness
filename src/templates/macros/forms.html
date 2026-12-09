@@ -1,0 +1,22 @@
+{% macro render_field(field, placeholder="", rows=None) %}
+  {% set base_class = "form-select" if field.type == "SelectField" else "form-control" %}
+  {% set field_class = base_class ~ (" is-invalid" if field.errors else "") %}
+  <div class="mb-3">
+    {{ field.label(class="form-label fw-semibold") }}
+    {% if rows %}
+      {{ field(class=field_class, placeholder=placeholder, rows=rows) }}
+    {% else %}
+      {{ field(class=field_class, placeholder=placeholder) }}
+    {% endif %}
+    {% if field.errors %}
+      <div class="invalid-feedback d-block">{{ field.errors | join(" ") }}</div>
+    {% endif %}
+  </div>
+{% endmacro %}
+
+{% macro render_checkbox(field) %}
+  <div class="form-check mb-3">
+    {{ field(class="form-check-input") }}
+    {{ field.label(class="form-check-label") }}
+  </div>
+{% endmacro %}

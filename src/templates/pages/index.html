@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+  {% if not current_user.is_authenticated %}
+    <section class="row align-items-center g-5 py-3 py-lg-5">
+      <div class="col-lg-6">
+        <span class="badge rounded-pill bg-success mb-3">
+          Fresh from the farm
+        </span>
+        <h1 class="display-5 fw-bold lh-sm">
+          Buy and sell produce directly, without the middlemen.
+        </h1>
+        <p class="lead text-muted mt-3">
+          MacaFarm connects local producers with buyers who want fresh produce.
+          Post what you have, request what you need, and talk to each other
+          directly.
+        </p>
+        <div class="d-flex flex-column flex-sm-row gap-2 mt-4">
+          <a href="{{ url_for('auth.register') }}" class="btn btn-success btn-lg">
+            Create an account
+          </a>
+          <a href="{{ url_for('main.contact') }}" class="btn btn-outline-secondary btn-lg">
+            Talk to us
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <img
+          src="{{ url_for('static', filename='assets/photo2.jpg') }}"
+          alt="Fresh produce"
+          class="img-fluid rounded-4 shadow-sm hero-image"
+        />
+      </div>
+    </section>
+
+    <section class="row g-3 py-4">
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body">
+            <div class="fs-2 mb-2" aria-hidden="true">&#128722;</div>
+            <h2 class="h5">Buy what you need</h2>
+            <p class="text-muted mb-0">
+              Post a purchase request with your quantity, budget and location.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body">
+            <div class="fs-2 mb-2" aria-hidden="true">&#127806;</div>
+            <h2 class="h5">Sell your produce</h2>
+            <p class="text-muted mb-0">
+              Publish a listing with your price per unit and available quantity.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body">
+            <div class="fs-2 mb-2" aria-hidden="true">&#129309;</div>
+            <h2 class="h5">Connect directly</h2>
+            <p class="text-muted mb-0">
+              Contact the other party using the phone number on their profile.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  {% else %}
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+      <div>
+        <h1 class="h2 mb-1">Marketplace</h1>
+        <p class="text-muted mb-0">
+          Browse what producers have and what buyers are looking for.
+        </p>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="{{ url_for('market.buy') }}" class="btn btn-outline-success">Post a request</a>
+        <a href="{{ url_for('market.sell') }}" class="btn btn-success">Add a listing</a>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <div class="text-muted small text-uppercase">Active listings</div>
+            <div class="fs-3 fw-bold">{{ listings | length }}</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <div class="text-muted small text-uppercase">Open requests</div>
+            <div class="fs-3 fw-bold">{{ requests | length }}</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <div class="text-muted small text-uppercase">Your listings</div>
+            <div class="fs-3 fw-bold">{{ current_user.listings | length }}</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <div class="text-muted small text-uppercase">Your requests</div>
+            <div class="fs-3 fw-bold">{{ current_user.purchase_requests | length }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-xl-7">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+            <h2 class="h5 mb-0">Producer listings</h2>
+            <span class="badge bg-success">
+              {{ listings | length }} active
+            </span>
+          </div>
+          {% if listings %}
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th scope="col">Product</th>
+                    <th scope="col">Producer</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Available</th>
+                    <th scope="col">Location</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for listing in listings %}
+                    <tr>
+                      <td>
+                        <div class="fw-semibold">{{ listing.product_name }}</div>
+                        {% if listing.category %}
+                          <div class="small text-muted">{{ listing.category }}</div>
+                        {% endif %}
+                        {% if listing.description %}
+                          <div class="small text-muted">
+                            {{ listing.description | truncate(100) }}
+                          </div>
+                        {% endif %}
+                      </td>
+                      <td>
+                        <div>{{ listing.seller.display_name }}</div>
+                        {% if listing.seller.phone_number %}
+                          <a
+                            class="small"
+                            href="tel:{{ listing.seller.phone_number }}"
+                            >{{ listing.seller.phone_number }}</a
+                          >
+                        {% endif %}
+                      </td>
+                      <td class="text-nowrap">
+                        <span class="fw-semibold">{{ listing.price | money }}</span>
+                        <span class="small text-muted">/ {{ listing.unit }}</span>
+                      </td>
+                      <td class="text-nowrap">
+                        {{ listing.quantity | money }} {{ listing.unit }}
+                      </td>
+                      <td class="text-nowrap">
+                        {{ listing.town }}, {{ listing.county }}
+                        <div class="small text-muted">
+                          {{ listing.created_at.strftime("%d %b %Y") }}
+                        </div>
+                      </td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% else %}
+            <div class="card-body text-center text-muted py-5">
+              No active listings yet. Be the first to
+              <a href="{{ url_for('market.sell') }}">add one</a>.
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="col-xl-5">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+            <h2 class="h5 mb-0">Buyer requests</h2>
+            <span class="badge bg-success">
+              {{ requests | length }} open
+            </span>
+          </div>
+          {% if requests %}
+            <ul class="list-group list-group-flush">
+              {% for purchase_request in requests %}
+                <li class="list-group-item py-3">
+                  <div class="d-flex justify-content-between gap-2">
+                    <span class="fw-semibold">{{ purchase_request.product_name }}</span>
+                    <span class="badge bg-secondary text-nowrap">
+                      {{ purchase_request.quantity | money }} {{ purchase_request.unit }}
+                    </span>
+                  </div>
+                  {% if purchase_request.description %}
+                    <p class="small text-muted mb-1 mt-1">
+                      {{ purchase_request.description | truncate(100) }}
+                    </p>
+                  {% endif %}
+                  <div class="small text-muted">
+                    {{ purchase_request.town }}, {{ purchase_request.county }}
+                    {% if purchase_request.budget %}
+                      &middot; budget {{ purchase_request.budget | money }}
+                    {% endif %}
+                  </div>
+                  <div class="small mt-1">
+                    {{ purchase_request.buyer.display_name }}
+                    {% if purchase_request.buyer.phone_number %}
+                      &middot;
+                      <a href="tel:{{ purchase_request.buyer.phone_number }}">
+                        {{ purchase_request.buyer.phone_number }}
+                      </a>
+                    {% endif %}
+                  </div>
+                </li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <div class="card-body text-center text-muted py-5">
+              No open requests yet. Post one from the
+              <a href="{{ url_for('market.buy') }}">buy page</a>.
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {% endif %}
+{% endblock %}

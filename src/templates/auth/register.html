@@ -1,0 +1,23 @@
+{% extends "auth/_layout.html" %}
+{% import "macros/forms.html" as forms %}
+{% block title %}Sign Up{% endblock %}
+{% block auth_title %}Create an account{% endblock %}
+{% block auth_subtitle %}Join MacaFarm to buy and sell produce directly.{% endblock %}
+
+{% block auth_form %}
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    {{ forms.render_field(form.username, "Choose a username") }}
+    {{ forms.render_field(form.email, "you@example.com") }}
+    {{ forms.render_field(form.password, "At least 6 characters") }}
+    {{ forms.render_field(form.confirm_password, "Repeat your password") }}
+    <div class="d-grid">
+      {{ form.submit(class="btn btn-success btn-lg") }}
+    </div>
+  </form>
+{% endblock %}
+
+{% block auth_footer %}
+  Already have an account?
+  <a href="{{ url_for('auth.login') }}">Log in</a>
+{% endblock %}

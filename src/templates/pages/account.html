@@ -1,0 +1,280 @@
+{% extends "base.html" %}
+{% import "macros/forms.html" as forms %}
+{% block title %}Account{% endblock %}
+
+{% block content %}
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+      <h1 class="h2 mb-1">Account settings</h1>
+      <p class="text-muted mb-0">Manage your profile, password and marketplace posts.</p>
+    </div>
+    <div class="d-flex gap-2">
+      <a href="{{ url_for('market.buy') }}" class="btn btn-outline-success">Post a request</a>
+      <a href="{{ url_for('market.sell') }}" class="btn btn-success">Add a listing</a>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body p-4">
+          <h2 class="h5 mb-3">Profile</h2>
+          <p class="small text-muted">
+            Your name, phone number and location are shown on your listings and
+            requests so the other party can reach you.
+          </p>
+          <form method="post" novalidate>
+            {{ profile_form.hidden_tag() }}
+            {{ forms.render_field(profile_form.username) }}
+            {{ forms.render_field(profile_form.email) }}
+            {{ forms.render_field(profile_form.full_name, "Your full name") }}
+            {{ forms.render_field(profile_form.phone_number, "e.g. 0712 345 678") }}
+            <div class="row g-3">
+              <div class="col-sm-6">
+                {{ forms.render_field(profile_form.county, "e.g. Kiambu") }}
+              </div>
+              <div class="col-sm-6">
+                {{ forms.render_field(profile_form.town, "e.g. Ruiru") }}
+              </div>
+            </div>
+            <div class="d-grid">
+              {{ profile_form.update_profile(class="btn btn-success") }}
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body p-4">
+          <h2 class="h5 mb-3">Password</h2>
+          <p class="small text-muted">
+            Choose a password with at least 6 characters. Enter your current
+            password to confirm the change.
+          </p>
+          <form method="post" novalidate>
+            {{ password_form.hidden_tag() }}
+            {{ forms.render_field(password_form.current_password, "Current password") }}
+            {{ forms.render_field(password_form.password, "New password") }}
+            {{ forms.render_field(password_form.confirm_password, "Repeat new password") }}
+            <div class="d-grid">
+              {{ password_form.update_password(class="btn btn-success") }}
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4 mt-1">
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-header bg-white py-3">
+          <h2 class="h5 mb-0">My listings</h2>
+        </div>
+        {% set my_listings = current_user.listings | sort(attribute="created_at", reverse=true) %}
+        {% if my_listings %}
+          <div class="table-responsive">
+            <table class="table align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th scope="col">Product</th>
+                  <th scope="col">Price</th>
+                  <th scope="col">Status</th>
+                  <th scope="col"><span class="visually-hidden">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for listing in my_listings %}
+                  <tr>
+                    <td>
+                      <div class="fw-semibold">{{ listing.product_name }}</div>
+                      <div class="small text-muted">
+                        {{ listing.town }}, {{ listing.county }}
+                      </div>
+                    </td>
+                    <td class="text-nowrap">
+                      {{ listing.price | money }} / {{ listing.unit }}
+                    </td>
+                    <td>
+                      {% if listing.status == "active" %}
+                        <span class="badge bg-success">
+                          active
+                        </span>
+                      {% else %}
+                        <span class="badge bg-secondary">{{ listing.status }}</span>
+                      {% endif %}
+                    </td>
+                    <td class="text-end">
+                      <div class="d-flex justify-content-end gap-2">
+                        {% if listing.status == "active" %}
+                          <form
+                            method="post"
+                            action="{{ url_for('market.mark_listing_sold', listing_id=listing.id) }}"
+                          >
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                            <button type="submit" class="btn btn-sm btn-outline-success">
+                              Mark sold
+                            </button>
+                          </form>
+                        {% endif %}
+                        <form
+                          method="post"
+                          action="{{ url_for('market.delete_listing', listing_id=listing.id) }}"
+                          onsubmit="return confirm('Delete this listing?');"
+                        >
+                          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                          <button type="submit" class="btn btn-sm btn-outline-danger">
+                            Delete
+                          </button>
+                        </form>
+                      </div>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="card-body text-center text-muted py-4">
+            You have not published any listings.
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-header bg-white py-3">
+          <h2 class="h5 mb-0">My purchase requests</h2>
+        </div>
+        {% set my_requests = current_user.purchase_requests | sort(attribute="created_at", reverse=true) %}
+        {% if my_requests %}
+          <div class="table-responsive">
+            <table class="table align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th scope="col">Product</th>
+                  <th scope="col">Quantity</th>
+                  <th scope="col">Status</th>
+                  <th scope="col"><span class="visually-hidden">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for purchase_request in my_requests %}
+                  <tr>
+                    <td>
+                      <div class="fw-semibold">{{ purchase_request.product_name }}</div>
+                      <div class="small text-muted">
+                        {{ purchase_request.town }}, {{ purchase_request.county }}
+                      </div>
+                    </td>
+                    <td class="text-nowrap">
+                      {{ purchase_request.quantity | money }}
+                      {{ purchase_request.unit }}
+                    </td>
+                    <td>
+                      {% if purchase_request.status == "open" %}
+                        <span class="badge bg-success">
+                          open
+                        </span>
+                      {% else %}
+                        <span class="badge bg-secondary">{{ purchase_request.status }}</span>
+                      {% endif %}
+                    </td>
+                    <td class="text-end">
+                      <div class="d-flex justify-content-end gap-2">
+                        {% if purchase_request.status == "open" %}
+                          <form
+                            method="post"
+                            action="{{ url_for('market.mark_request_fulfilled', request_id=purchase_request.id) }}"
+                          >
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                            <button type="submit" class="btn btn-sm btn-outline-success">
+                              Mark fulfilled
+                            </button>
+                          </form>
+                        {% endif %}
+                        <form
+                          method="post"
+                          action="{{ url_for('market.delete_purchase_request', request_id=purchase_request.id) }}"
+                          onsubmit="return confirm('Delete this request?');"
+                        >
+                          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                          <button type="submit" class="btn btn-sm btn-outline-danger">
+                            Delete
+                          </button>
+                        </form>
+                      </div>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="card-body text-center text-muted py-4">
+            You have not posted any purchase requests.
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="card border-danger shadow-sm mt-4">
+    <div class="card-body d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+      <div>
+        <h2 class="h5 text-danger mb-1">Delete account</h2>
+        <p class="small text-muted mb-0">
+          This removes your account, listings and purchase requests permanently.
+        </p>
+      </div>
+      <button
+        type="button"
+        class="btn btn-outline-danger"
+        data-bs-toggle="modal"
+        data-bs-target="#deleteAccountModal"
+      >
+        Delete account
+      </button>
+    </div>
+  </div>
+
+  <div
+    class="modal fade"
+    id="deleteAccountModal"
+    tabindex="-1"
+    aria-labelledby="deleteAccountModalLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="deleteAccountModalLabel">
+            Delete account?
+          </h2>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="modal-body">
+          This permanently deletes your profile and everything you have posted.
+          This cannot be undone.
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            Cancel
+          </button>
+          <form method="post" action="{{ url_for('auth.delete_account') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+            <button type="submit" class="btn btn-danger">Yes, delete my account</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

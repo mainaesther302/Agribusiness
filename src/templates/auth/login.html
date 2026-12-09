@@ -1,0 +1,24 @@
+{% extends "auth/_layout.html" %}
+{% import "macros/forms.html" as forms %}
+{% block title %}Log In{% endblock %}
+{% block auth_title %}Welcome back{% endblock %}
+{% block auth_subtitle %}Log in to manage your listings and purchase requests.{% endblock %}
+
+{% block auth_form %}
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    {{ forms.render_field(form.email, "you@example.com") }}
+    {{ forms.render_field(form.password, "Your password") }}
+    {{ forms.render_checkbox(form.remember) }}
+    <div class="d-grid">
+      {{ form.submit(class="btn btn-success btn-lg") }}
+    </div>
+  </form>
+{% endblock %}
+
+{% block auth_footer %}
+  Don't have an account?
+  <a href="{{ url_for('auth.register') }}">Create one</a>
+  &middot;
+  <a href="{{ url_for('auth.request_reset') }}">Forgot password?</a>
+{% endblock %}
