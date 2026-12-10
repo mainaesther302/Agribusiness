@@ -4,8 +4,10 @@ __pycache__/
 #ignore the project database
 instance/
 
-#ignore the projects' venv
+#ignore the projects' virtual env
 .essVenv
+.venv
+.env
 
 #ignore the project secret key's settings
 .env

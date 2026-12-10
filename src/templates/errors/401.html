@@ -1,0 +1,9 @@
+{% extends "errors/_layout.html" %}
+{% block image %}
+  <img
+    src="{{ url_for('static', filename='assets/locked-robot.jpg') }}"
+    alt=""
+    class="error-image img-fluid mb-3"
+  />
+{% endblock %}
+{% block code %}401{% endblock %}
