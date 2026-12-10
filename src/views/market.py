@@ -59,7 +59,11 @@ def buy():
             flash("Your purchase request has been posted.", "success")
             return redirect(url_for("main.home"))
 
-    return render_template("pages/buy.html", title="Buy", form=form)
+    return render_template(
+        "pages/buy.html",
+        title="Buy",
+        form=form,
+    )
 
 
 @market.route("/sell", methods=["GET", "POST"])

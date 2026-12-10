@@ -1,4 +1,5 @@
-"""Outgoing email helpers.
+"""
+Outgoing email helpers.
 
 Email failures are logged and reported to the caller instead of leaking a 500
 back to the user, which keeps forms usable when mail is misconfigured.
@@ -43,9 +44,8 @@ def send_password_reset_email(user) -> bool:
 
 def send_contact_message(name: str, email: str, body: str) -> bool:
     """Forward a contact form submission to the configured inbox."""
-    recipient = (
-        current_app.config.get("MAIL_USERNAME")
-        or current_app.config.get("MAIL_DEFAULT_SENDER")
+    recipient = current_app.config.get("MAIL_USERNAME") or current_app.config.get(
+        "MAIL_DEFAULT_SENDER"
     )
     message = Message(
         f"Contact form: {name}",

@@ -1,7 +1,7 @@
 # default target to run if none is passed in
 .DEFAULT_GOAL := help
 
-PROJECT := Agribusiness
+PROJECT := Agribusiness Makefile
 
 # Configurable tools (can be overridden from the command line).
 PYTHON ?= python
@@ -38,7 +38,7 @@ help: ## Show this help message
 # ============================================================================
 
 install: ## Install project dependencies from requirements.txt
-	$(PYTHON) -m pip install -r requirements.txt
+	pip install -r requirements.txt
 
 
 # ============================================================================

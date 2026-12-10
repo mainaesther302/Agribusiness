@@ -1,4 +1,7 @@
-"""Public pages: home and contact."""
+"""
+These are Public pages available to unauthenticated users. Include home and
+contact endpoints.
+"""
 
 from flask import Blueprint, flash, redirect, render_template, url_for
 
@@ -56,4 +59,8 @@ def contact():
             "Your message could not be sent right now. Please try again later.",
             "warning",
         )
-    return render_template("pages/contact.html", title="Contact", form=form)
+    return render_template(
+        "pages/contact.html",
+        title="Contact",
+        form=form,
+    )

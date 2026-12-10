@@ -29,9 +29,9 @@ DEMO_PASSWORD = "Demo1234!"
 
 USERS = [
     {
-        "username": "grace",
-        "email": f"grace@{DEMO_DOMAIN}",
-        "full_name": "Grace Wanjiku",
+        "username": "ruth",
+        "email": f"ruth@{DEMO_DOMAIN}",
+        "full_name": "Ruth Wanjiku",
         "phone_number": "0712 345 001",
         "county": "Nyeri",
         "town": "Karatina",
@@ -80,7 +80,7 @@ USERS = [
 
 LISTINGS = [
     {
-        "seller": f"grace@{DEMO_DOMAIN}",
+        "seller": f"ruth@{DEMO_DOMAIN}",
         "product_name": "Hass Avocados",
         "description": "Tree-ripened Hass avocados, sorted and packed in 10 kg crates.",
         "category": "Fruit",
@@ -93,7 +93,7 @@ LISTINGS = [
         "age_days": 1,
     },
     {
-        "seller": f"grace@{DEMO_DOMAIN}",
+        "seller": f"ruth@{DEMO_DOMAIN}",
         "product_name": "Macadamia Nuts",
         "description": "Dry macadamia nuts, Grade A, ready for collection or delivery.",
         "category": "Nuts",
@@ -383,7 +383,7 @@ def main() -> None:
     print(f"  listings created: {counts['listings']}")
     print(f"  requests created: {counts['requests']}")
     print()
-    print(f"Demo login: grace@{DEMO_DOMAIN} / {DEMO_PASSWORD}")
+    print(f"Demo login: ruth@{DEMO_DOMAIN} / {DEMO_PASSWORD}")
     print(f"All demo accounts use the password: {DEMO_PASSWORD}")
 
 

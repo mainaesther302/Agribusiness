@@ -45,6 +45,7 @@ def create_app(config=None) -> Flask:
         except (TypeError, ValueError):
             return None
 
+    # import and register blueprints
     from src.views.auth import auth
     from src.views.main import main
     from src.views.market import market

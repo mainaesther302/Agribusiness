@@ -1,8 +1,9 @@
-"""Application configuration.
+"""
+Application configuration.
 
 Values are read from the environment (see ``.env.example``). Development
 defaults keep the app bootable when an optional value is missing, but secrets
-and mail credentials should always come from ``.env``.
+and mail credentials should always come from ``.env`` file.
 """
 
 import os
@@ -34,9 +35,7 @@ class Config:
 
     SECRET_KEY = os.getenv("SECRET_KEY") or "dev-secret-key-change-me"
 
-    SQLALCHEMY_DATABASE_URI = (
-        os.getenv("SQLALCHEMY_DATABASE_URI") or "sqlite:///app.db"
-    )
+    SQLALCHEMY_DATABASE_URI = os.getenv("SQLALCHEMY_DATABASE_URI") or "sqlite:///app.db"
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
     MAIL_SERVER = os.getenv("MAIL_SERVER") or "localhost"

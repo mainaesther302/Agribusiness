@@ -1,1 +1,1 @@
-"""View blueprints."""
+"""Application view blueprints."""

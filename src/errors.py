@@ -1,4 +1,6 @@
-"""Application-wide error handlers."""
+"""
+Application-wide error handlers.
+"""
 
 from flask import render_template
 from flask_wtf.csrf import CSRFError
@@ -26,7 +28,9 @@ def register_error_handlers(app):
                 "errors/400.html",
                 title="Bad Request",
                 heading="Bad request",
-                message=getattr(error, "description", "That request could not be handled."),
+                message=getattr(
+                    error, "description", "That request could not be handled."
+                ),
             ),
             400,
         )
